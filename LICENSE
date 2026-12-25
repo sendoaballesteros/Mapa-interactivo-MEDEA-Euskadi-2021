@@ -3,11 +3,11 @@ Mapa interactivo de privación socioeconómica de Euskadi - MEDEA 2021
 
 ELABORACIÓN Y CONTACTO
 
-Elaborado por: Senda Ballesteros-Peña
+Elaborado por: Sendoa Ballesteros-Peña
 Afiliación: Universidad del País Vasco (EHU)
 Correo electrónico: sendoa.ballesteros@ehu.eus
 Año de elaboración del visor: 2026
-https://doi.org/10.5281/zenodo.25640242
+Registro en Zenodo: https://doi.org/10.5281/zenodo.25640242
 
 LICENCIA DEL MATERIAL PROPIO
 
@@ -36,15 +36,18 @@ persona que ha elaborado el visor ni sustituye sus condiciones.
 
 ATRIBUCIÓN RECOMENDADA
 
-Senda Ballesteros-Peña, Universidad del País Vasco (EHU). Mapa interactivo
+Sendoa Ballesteros-Peña, Universidad del País Vasco (EHU). Mapa interactivo
 de privación socioeconómica de Euskadi - MEDEA 2021. Elaboración del visor:
 2026. Contacto: sendoa.ballesteros@ehu.eus. Licencia de las aportaciones
 propias: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+Registro archivado en Zenodo: https://doi.org/10.5281/zenodo.25640242.
 Datos: Departamento de Salud del Gobierno Vasco, Servicio de Estudios e
 Investigación, Open Data Euskadi, referencia 2021, CC BY 4.0.
 
 Al reutilizar el material, puede añadirse a esta atribución la URL del
 repositorio del que se haya obtenido y una descripción de los cambios.
+El DOI identifica el registro depositado en Zenodo. Las revisiones
+posteriores del visor no actualizan automáticamente ese depósito.
 Esta fórmula es una propuesta práctica; las condiciones aplicables son
 las de la licencia. El correo se facilita para contacto y no exige pedir
 autorización adicional para los usos permitidos.
@@ -89,16 +92,17 @@ Ese archivo y los avisos correspondientes deben conservarse al redistribuir
 la biblioteca, también cuando esté integrada en el HTML del visor.
 https://leafletjs.com/
 
-OpenStreetMap
-El callejero opcional utiliza datos de los colaboradores de OpenStreetMap,
-con licencia Open Data Commons Open Database License (ODbL).
-Crédito: © colaboradores de OpenStreetMap.
-https://www.openstreetmap.org/copyright
-https://opendatacommons.org/licenses/odbl/1-0/
-Las teselas del callejero se solicitan al servicio externo al activar
-esa opción; no se incluyen en el paquete. El uso del servicio de teselas
-está sujeto a su política de uso:
-https://operations.osmfoundation.org/policies/tiles/
+IGN / SCNE
+El callejero opcional utiliza el Mapa Base de España del Instituto
+Geográfico Nacional y del Sistema Cartográfico Nacional, con condiciones
+de uso compatibles con CC BY 4.0.
+Crédito: Mapa Base de España, IGN / SCNE, CC BY 4.0.
+https://www.ign.es/web/ign/portal/politica-datos
+https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf
+https://www.ign.es/web/ign/portal/ide-area-nodo-ide-ign
+Las teselas se solicitan al servicio TMS oficial al activar la capa;
+no se incluyen en el paquete. Esta revisión sustituye el proveedor de
+teselas OpenStreetMap utilizado en la primera versión del visor.
 
 INFORMACIÓN PARA LA REUTILIZACIÓN
 

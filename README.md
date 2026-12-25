@@ -1,10 +1,18 @@
 # Mapa de privación socioeconómica de Euskadi
 
-Elaborado por **Senda Ballesteros-Peña**, Universidad del País Vasco (EHU). Contacto: sendoa.ballesteros@ehu.eus. Elaboración del visor: 2026.
+Elaborado por **Sendoa Ballesteros-Peña**, Universidad del País Vasco (EHU). Contacto: sendoa.ballesteros@ehu.eus. Elaboración del visor: 2026.
+
+Registro en Zenodo: **[DOI: 10.5281/zenodo.25640242](https://doi.org/10.5281/zenodo.25640242)**.
+
+Cita recomendada: Ballesteros-Peña, Sendoa (2026). *Mapa interactivo MEDEA Euskadi (2021)*. Zenodo. https://doi.org/10.5281/zenodo.25640242
+
+El DOI identifica el registro depositado en Zenodo. Las correcciones posteriores del visor local o del repositorio no modifican por sí solas ese registro; para citar una revisión concreta debe utilizarse el DOI de la versión correspondiente.
+
+DOI de todas las versiones del registro: [10.5281/zenodo.25640241](https://doi.org/10.5281/zenodo.25640241). La versión depositada el 25 de diciembre de 2026 es la identificada por `10.5281/zenodo.25640242`. El archivo `CITATION.cff` facilita la citación desde GitHub.
 
 Las aportaciones propias se distribuyen bajo **CC BY 4.0**. Consulta `LICENSE.txt` para la atribución recomendada, el texto íntegro de la licencia y los créditos de los datos y componentes de terceros. Conserva también `LEAFLET-LICENSE.txt` al redistribuir el visor.
 
-Abre `mapa-medea-euskadi.html` con Chrome, Edge o Firefox. El archivo incluye la cartografía, los datos y las bibliotecas necesarias. Las consultas y las descargas funcionan sin conexión. La casilla «Callejero» necesita internet para mostrar OpenStreetMap.
+Abre `mapa-medea-euskadi.html` con Chrome, Edge o Firefox. El archivo incluye la cartografía, los datos y las bibliotecas necesarias. Las consultas y las descargas funcionan sin conexión. La casilla «Callejero IGN» necesita internet y carga el mapa base oficial del IGN / SCNE. También funciona al abrir el HTML como archivo local.
 
 ## Qué permite
 
@@ -61,4 +69,8 @@ El CSV usa UTF-8 con BOM, punto y coma como separador y coma decimal. Los códig
 
 Datos: Departamento de Salud del Gobierno Vasco, Servicio de Estudios e Investigación. Licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Indicadores: EUSTAT, Censos de población y viviendas 2021; RGI: Lanbide, Gabinete Técnico. Cartografía censal: EUSTAT, seccionado 2021, distribuida en el conjunto oficial. Visor elaborado a partir de esos datos; no es una publicación oficial del Gobierno Vasco.
 
-Biblioteca cartográfica: Leaflet 1.9.4 (licencia BSD-2-Clause). Callejero opcional: © colaboradores de OpenStreetMap, ODbL. La distribución incluye los avisos de licencia de Leaflet.
+Biblioteca cartográfica: Leaflet 1.9.4 (licencia BSD-2-Clause). Callejero opcional: Mapa Base de España, IGN / SCNE, CC BY 4.0. La distribución incluye los avisos de licencia de Leaflet.
+
+Servicio del callejero: `https://tms-ign-base.idee.es/1.0.0/IGNBaseTodo/{z}/{x}/{-y}.jpeg`. Es un servicio TMS: se invierte la fila de la tesela mediante `{-y}`. Se limita el nivel nativo a 17 y se permite ampliar hasta 19. Las teselas se solicitan al activar la capa; no están incluidas en el paquete. [Catálogo de servicios del IGN](https://www.ign.es/web/ign/portal/ide-area-nodo-ide-ign) y [política de datos](https://www.ign.es/web/ign/portal/politica-datos).
+
+Esta revisión sustituye el servidor de teselas de OpenStreetMap para resolver el error 403 al abrir el HTML local, un entorno que no envía la cabecera web Referer. No se alteran los datos MEDEA ni sus clasificaciones.

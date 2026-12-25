@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Para citar el visor, utiliza el registro de Zenodo identificado por este DOI. Comprueba la versión depositada si citas una revisión posterior."
+type: software
+title: "Mapa interactivo MEDEA Euskadi (2021)"
+authors:
+  - family-names: "Ballesteros-Peña"
+    given-names: "Sendoa"
+    affiliation: "Universidad del País Vasco (EHU)"
+    email: "sendoa.ballesteros@ehu.eus"
+    orcid: "https://orcid.org/0000-0001-5344-6880"
+doi: 10.5281/zenodo.25640242
+date-released: 2026-12-25
+url: "https://github.com/sendoaballesteros/Mapa-interactivo-MEDEA-Euskadi-2021"
+license: CC-BY-4.0
+abstract: "Visor interactivo de las 1.714 secciones censales de Euskadi con el índice de privación socioeconómica de 2021 y sus siete componentes, a partir de datos abiertos del Departamento de Salud del Gobierno Vasco."
