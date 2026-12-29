@@ -2,13 +2,13 @@
 
 Elaborado por **Sendoa Ballesteros-Peña**, Universidad del País Vasco (EHU). Contacto: sendoa.ballesteros@ehu.eus. Elaboración del visor: 2026.
 
-Registro en Zenodo: **[DOI: 10.5281/zenodo.25640242](https://doi.org/10.5281/zenodo.25640242)**.
+Registro en Zenodo (v2): **[DOI: 10.5281/zenodo.25641162](https://doi.org/10.5281/zenodo.25641162)**.
 
-Cita recomendada: Ballesteros-Peña, Sendoa (2026). *Mapa interactivo MEDEA Euskadi (2021)*. Zenodo. https://doi.org/10.5281/zenodo.25640242
+Cita recomendada: Ballesteros-Peña, Sendoa (2026). *Mapa interactivo MEDEA Euskadi (2021)* (v2). Zenodo. https://doi.org/10.5281/zenodo.25641162
 
 El DOI identifica el registro depositado en Zenodo. Las correcciones posteriores del visor local o del repositorio no modifican por sí solas ese registro; para citar una revisión concreta debe utilizarse el DOI de la versión correspondiente.
 
-DOI de todas las versiones del registro: [10.5281/zenodo.25640241](https://doi.org/10.5281/zenodo.25640241). La versión depositada el 25 de diciembre de 2026 es la identificada por `10.5281/zenodo.25640242`. El archivo `CITATION.cff` facilita la citación desde GitHub.
+DOI de todas las versiones del registro: [10.5281/zenodo.25640241](https://doi.org/10.5281/zenodo.25640241). El 25 de diciembre de 2026 se publicaron la [v1](https://doi.org/10.5281/zenodo.25640242) y la [v2](https://doi.org/10.5281/zenodo.25641162). El archivo `CITATION.cff` facilita la citación desde GitHub.
 
 Las aportaciones propias se distribuyen bajo **CC BY 4.0**. Consulta `LICENSE.txt` para la atribución recomendada, el texto íntegro de la licencia y los créditos de los datos y componentes de terceros. Conserva también `LEAFLET-LICENSE.txt` al redistribuir el visor.
 

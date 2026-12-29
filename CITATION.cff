@@ -8,7 +8,8 @@ authors:
     affiliation: "Universidad del País Vasco (EHU)"
     email: "sendoa.ballesteros@ehu.eus"
     orcid: "https://orcid.org/0000-0001-5344-6880"
-doi: 10.5281/zenodo.25640242
+version: "v2"
+doi: 10.5281/zenodo.25641162
 date-released: 2026-12-25
 url: "https://github.com/sendoaballesteros/Mapa-interactivo-MEDEA-Euskadi-2021"
 license: CC-BY-4.0

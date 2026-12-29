@@ -6,4 +6,4 @@
 - Incorporado el DOI de Zenodo en el visor, sus metadatos, la licencia y la documentación. Añadido `CITATION.cff` para GitHub.
 - Corregida la atribución a **Sendoa Ballesteros-Peña**, según confirmación de la persona autora.
 
-Los datos MEDEA de 2021, las geometrías censales y las clasificaciones oficiales se conservan. El registro de Zenodo con DOI [10.5281/zenodo.25640242](https://doi.org/10.5281/zenodo.25640242) identifica la versión depositada; publicar estos cambios en GitHub no actualiza automáticamente el depósito en Zenodo.
+Los datos MEDEA de 2021, las geometrías censales y las clasificaciones oficiales se conservan. El registro de Zenodo con DOI [10.5281/zenodo.25640242](https://doi.org/10.5281/zenodo.25640242) identifica la v1. La [v2 con cartografía IGN](https://doi.org/10.5281/zenodo.25641162) también está depositada. Por sí solo, publicar estos cambios en GitHub no actualiza automáticamente el depósito en Zenodo.
