@@ -3,7 +3,7 @@ message: "Para citar el visor, utiliza el registro de Zenodo identificado por es
 type: software
 title: "Mapa interactivo MEDEA Euskadi (2021)"
 authors:
-  - family-names: "Ballesteros-Peña"
+  - family-names: "Ballesteros Peña"
     given-names: "Sendoa"
     affiliation: "Universidad del País Vasco (EHU)"
     email: "sendoa.ballesteros@ehu.eus"

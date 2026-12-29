@@ -1,10 +1,10 @@
 # Mapa de privación socioeconómica de Euskadi
 
-Elaborado por **Sendoa Ballesteros-Peña**, Universidad del País Vasco (EHU). Contacto: sendoa.ballesteros@ehu.eus. Elaboración del visor: 2026.
+Elaborado por **Sendoa Ballesteros Peña**, Universidad del País Vasco (EHU). Contacto: sendoa.ballesteros@ehu.eus. Elaboración del visor: 2026.
 
 Registro en Zenodo (v2): **[DOI: 10.5281/zenodo.25641162](https://doi.org/10.5281/zenodo.25641162)**.
 
-Cita recomendada: Ballesteros-Peña, Sendoa (2026). *Mapa interactivo MEDEA Euskadi (2021)* (v2). Zenodo. https://doi.org/10.5281/zenodo.25641162
+Cita recomendada: Ballesteros Peña, Sendoa (2026). *Mapa interactivo MEDEA Euskadi (2021)* (v2). Zenodo. https://doi.org/10.5281/zenodo.25641162
 
 El DOI identifica el registro depositado en Zenodo. Las correcciones posteriores del visor local o del repositorio no modifican por sí solas ese registro; para citar una revisión concreta debe utilizarse el DOI de la versión correspondiente.
 
