@@ -1,3 +1,9 @@
+# Versión 3.0.1 · 30 de diciembre de 2026
+
+- Corregida la URL canónica de la API de Zenodo para evitar una redirección rechazada por el cliente.
+- El publicador respeta Retry-After cuando Zenodo limita temporalmente las peticiones.
+- Actualizadas las acciones oficiales de GitHub y añadidas dos pruebas de regresión.
+
 # Versión 3.0.0 · 29 de diciembre de 2026
 
 - Selector de año: 2021 por defecto y 2011.

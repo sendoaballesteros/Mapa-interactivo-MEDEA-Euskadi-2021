@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {setTimeout as delay} from 'node:timers/promises';
 
 export const CONCEPT='25640241';
 const ORIGIN='https://zenodo.org';
@@ -13,7 +14,7 @@ function assertConcept(record){
  const concept=String(record.conceptrecid??record.parent?.id??'');
  if(concept!==CONCEPT)throw new Error(`El registro no pertenece a la serie MEDEA ${CONCEPT}. Se detiene la publicación.`);
 }
-export async function publish({token,version,archive,metadata,fetchImpl=fetch}){
+export async function publish({token,version,archive,metadata,fetchImpl=fetch,sleep=delay}){
  if(!token)throw new Error('Falta el secreto de GitHub ZENODO_TOKEN. No se ha modificado Zenodo.');
  if(!/^v?\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(version))throw new Error('La versión debe tener formato v3.0.0.');
  const normalizedVersion=version.replace(/^v/,'');
@@ -21,12 +22,21 @@ export async function publish({token,version,archive,metadata,fetchImpl=fetch}){
  async function request(url,method='GET',body){
   const options={method,headers:{...headers},redirect:'error',signal:AbortSignal.timeout(120000)};
   if(body!==undefined){options.body=Buffer.isBuffer(body)?body:JSON.stringify(body);options.headers['Content-Type']=Buffer.isBuffer(body)?'application/zip':'application/json';}
-  const response=await fetchImpl(safeUrl(url),options);
+  let response;
+  for(let attempt=0;attempt<4;attempt++){
+   try{response=await fetchImpl(safeUrl(url),{...options,signal:AbortSignal.timeout(120000)});}
+   catch(error){throw new Error(`No se pudo conectar con Zenodo durante ${method} ${new URL(url,ORIGIN).pathname}: ${error.cause?.code||error.message}. Comprueba el estado del servicio antes de repetir.`);}
+   if(response.status!==429||attempt===3)break;
+   const retryAfter=response.headers.get('retry-after');
+   const seconds=Number(retryAfter);
+   const wait=retryAfter&&Number.isFinite(seconds)?Math.max(seconds,1)*1000:retryAfter&&!Number.isNaN(Date.parse(retryAfter))?Math.max(Date.parse(retryAfter)-Date.now(),1000):60000;
+   await sleep(wait);
+  }
   if(!response.ok)throw new Error(`Zenodo respondió HTTP ${response.status} a ${method} ${new URL(url,ORIGIN).pathname}. Revisa el borrador y los permisos; no se creará otra serie DOI.`);
   return response.status===204?null:response.json();
  }
  // Query only this concept. Never create an unrelated deposit as a fallback.
- const result=await request(`/api/records/?q=conceptrecid%3A${CONCEPT}&all_versions=true&sort=mostrecent&size=100`);
+ const result=await request(`/api/records?q=conceptrecid%3A${CONCEPT}&all_versions=true&sort=mostrecent&size=100`);
  const versions=result.hits?.hits;
  if(!versions?.length)throw new Error('No se encuentra la serie DOI de MEDEA.');
  for(const record of versions)assertConcept(record);

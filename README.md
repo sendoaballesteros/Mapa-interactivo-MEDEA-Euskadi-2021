@@ -2,7 +2,7 @@
 
 Elaborado por **Sendoa Ballesteros Peña**, Universidad del País Vasco (EHU). Contacto: sendoa.ballesteros@ehu.eus. Elaboración del visor: 2026.
 
-**[Abrir el visor](https://sendoaballesteros.github.io/Mapa-interactivo-MEDEA-Euskadi-2021/)** · Versión del software: **3.0.0**.
+**[Abrir el visor](https://sendoaballesteros.github.io/Mapa-interactivo-MEDEA-Euskadi-2021/)** · Versión del software: **3.0.1**.
 
 DOI general, que representa todas las versiones y conduce a la más reciente: **[10.5281/zenodo.25640241](https://doi.org/10.5281/zenodo.25640241)**.
 

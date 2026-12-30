@@ -39,7 +39,7 @@ test('La publicación usa newversion en el DOI existente y sustituye solo archiv
   calls.push({url,method:request.method});
   assert.equal(new URL(url).origin,'https://zenodo.org');
   assert(!url.includes(options.token));
-  if(url.includes('/api/records/?'))return response({hits:{hits:[latest]}});
+  if(url.includes('/api/records?'))return response({hits:{hits:[latest]}});
   if(url.endsWith('/actions/newversion'))return response({...latest,links:{latest_draft:draftUrl}},201);
   if(url===draftUrl&&request.method==='GET')return response(++reads===1?draft:{...draft,files:[{filename:'medea-euskadi-3.0.0.zip',filesize:archive.length}]});
   if(request.method==='DELETE'){assert.equal(url,draftUrl+'/files/old-file');return response(null,204);}
@@ -61,11 +61,28 @@ test('La publicación usa newversion en el DOI existente y sustituye solo archiv
 test('Un archivo incompleto no llega a publicarse',async()=>{
  let published=false;
  await assert.rejects(publish({...options,fetchImpl:async(url,request)=>{
-  if(url.includes('/api/records/?'))return response({hits:{hits:[latest]}});
+  if(url.includes('/api/records?'))return response({hits:{hits:[latest]}});
   if(url.endsWith('/actions/newversion'))return response({...latest,links:{latest_draft:draftUrl}},201);
   if(request.method==='GET')return response({...draft,files:[]});
   if(url.endsWith('/actions/publish'))published=true;
   return response(draft);
  }}),/archivo subido no coincide/);
  assert.equal(published,false);
+});
+
+test('La consulta utiliza la URL canónica sin redirección',async()=>{
+ const result=await publish({...options,fetchImpl:async(url)=>{
+  assert.equal(new URL(url).pathname,'/api/records');
+  return response({hits:{hits:[{...latest,doi:'10.5281/zenodo.30000000',metadata:{version:'3.0.0'}}]}});
+ }});
+ assert.equal(result.alreadyPublished,true);
+});
+
+test('Respeta Retry-After de Zenodo antes de volver a consultar',async()=>{
+ let calls=0;const waits=[];
+ await publish({...options,sleep:async(ms)=>waits.push(ms),fetchImpl:async()=>{
+  if(++calls===1)return new Response('limit',{status:429,headers:{'Retry-After':'60'}});
+  return response({hits:{hits:[{...latest,doi:'10.5281/zenodo.30000000',metadata:{version:'3.0.0'}}]}});
+ }});
+ assert.equal(calls,2);assert.deepEqual(waits,[60000]);
 });
