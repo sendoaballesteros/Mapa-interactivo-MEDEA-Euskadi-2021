@@ -1,3 +1,14 @@
+# Versión 3.1.0 · 30 de diciembre de 2026
+
+- Comparación opcional de 2011 y 2021 en dos mapas con zoom y desplazamiento sincronizados en ambas direcciones.
+- Se conserva la vista individual de 2021 como apertura predeterminada.
+- Búsqueda y filtros comunes; fichas y descargas independientes de cada edición.
+- Comparación de quintiles oficiales o índice continuo con leyendas por año.
+- Enlaces a la comparación que conservan ámbito, centro y zoom.
+- Diseño adaptable: mapas juntos en ordenador y apilados en móvil.
+- Pruebas automáticas de sincronización, prevención de bucles y retirada de eventos al cerrar.
+- Se mantienen los datos, las geometrías originales y las advertencias de comparabilidad.
+
 # Versión 3.0.1 · 30 de diciembre de 2026
 
 - Corregida la URL canónica de la API de Zenodo para evitar una redirección rechazada por el cliente.

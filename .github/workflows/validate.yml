@@ -13,6 +13,8 @@ jobs:
         with:
           node-version: '22'
       - run: node --check src/app.js
+      - run: node --check src/comparison.js
+      - run: node --check src/map-sync.js
       - run: node tools/build.mjs
       - run: node --test tests/*.test.mjs
       - name: Comprobar que los HTML publicados están actualizados

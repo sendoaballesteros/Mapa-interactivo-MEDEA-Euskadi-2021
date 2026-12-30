@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Consulta el índice MEDEA de Euskadi de 2011 o 2021 por sección censal, con cartografía oficial, indicadores y descargas. 2021 por defecto.">
+<meta name="description" content="Consulta MEDEA Euskadi 2021 por defecto o 2011. Compara ambas ediciones en paralelo con zoom y desplazamiento sincronizados, cartografía oficial y descargas.">
 <meta name="citation_doi" content="10.5281/zenodo.25640241">
 <meta name="citation_title" content="Mapa interactivo MEDEA Euskadi (2011 y 2021)">
 <meta name="citation_author" content="Sendoa Ballesteros Peña">
@@ -684,6 +684,13 @@ main{max-width:1548px;margin:auto;padding:20px 24px 24px}.intro{display:flex;jus
 
 .year-note{font-size:.8125rem;color:var(--muted);margin:14px 0 8px;max-width:1100px}.source-note p{margin-bottom:0}.source-note{font-size:.8125rem;overflow-wrap:anywhere}input[type=search],select{min-width:0}.controls>*{min-width:0}
 
+.view-switch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.view-switch [aria-pressed=true]{box-shadow:inset 0 -3px 0 #c57d42}.comparison-intro{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:20px}.comparison-intro h2{font-size:1.4rem}.comparison-intro p{margin:5px 0 0;color:var(--muted);font-size:.9375rem}.sync-badge{background:#e2f0eb;color:#205841;border:1px solid #b5d3c5;padding:6px 10px;border-radius:20px;font-size:.8125rem;white-space:nowrap}.comparison-controls{display:grid;grid-template-columns:minmax(220px,1.3fr) minmax(170px,.8fr) minmax(180px,.9fr) auto;gap:14px;align-items:end}.comparison-controls label{display:flex;flex-direction:column;gap:6px;font-size:.875rem;font-weight:600}.comparison-controls>*{min-width:0}.comparison-tools{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:12px 0}.comparison-tools p{margin:0;color:var(--muted);font-size:.875rem}.comparison-warning{font-size:.8125rem;background:#fff5df;border-left:3px solid #b38339;padding:10px 13px;margin:0 0 16px}.comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.comparison-pane{min-width:0;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}.comparison-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}.comparison-heading h3{font-size:1.125rem}.comparison-heading span{font-size:.8125rem;color:var(--muted)}.comparison-map{height:540px;background:#e6eff2;isolation:isolate}.comparison-facts{min-height:160px;padding:14px 16px;border-top:1px solid var(--line);font-size:.875rem;color:var(--muted)}.comparison-facts h4{font-size:1.05rem;color:var(--ink);margin:0 0 3px}.comparison-facts p{margin:0}.comparison-facts dl{display:flex;gap:30px;margin:12px 0 0}.comparison-facts dt{font-size:.75rem}.comparison-facts dd{font-size:1.2rem;font-weight:650;color:var(--ink);margin:0;font-variant-numeric:tabular-nums}.comparison-facts .warning{margin-top:12px;font-size:.8125rem}.comparison-downloads{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 16px}.comparison-sources{margin-top:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;font-size:.875rem}.comparison-sources summary{font-weight:600;cursor:pointer;width:fit-content}.comparison-sources p{max-width:1050px}.comparison-pane .map-footnote{min-height:55px}.comparison-map:focus-visible{outline:3px solid #007b9e;outline-offset:-3px}
+@media(min-width:1650px){.comparison-map{height:610px}}
+@media(max-width:1120px){.comparison-controls{grid-template-columns:1fr 1fr}.comparison-map{height:480px}.comparison-intro{align-items:flex-start}}
+@media(max-width:780px){.comparison-grid{grid-template-columns:1fr}.comparison-map{height:380px}.comparison-intro{flex-direction:column;gap:10px}.comparison-tools{align-items:flex-start;flex-direction:column;gap:8px}.comparison-facts{min-height:140px}.comparison-pane .map-footnote{min-height:0}.comparison-warning{font-size:.75rem}}
+@media(max-width:430px){.view-switch{display:grid;grid-template-columns:1fr 1.4fr}.view-switch .button{padding:9px 10px}.comparison-controls{grid-template-columns:1fr;gap:12px}.comparison-map{height:340px}.comparison-heading{padding:12px}.comparison-facts{padding:12px}.comparison-downloads{padding:0 12px 12px}.comparison-downloads .button{flex:1;padding:9px}.comparison-intro h2{font-size:1.25rem}.comparison-tools .checkbox{font-size:.8125rem}}
+@media print{.view-switch,.comparison-controls,.comparison-downloads,.comparison-tools .checkbox{display:none}.comparison-grid{grid-template-columns:1fr 1fr}.comparison-map{height:350px}.comparison-pane{break-inside:avoid}}
+
 </style>
 <script>
 /* @preserve
@@ -695,6 +702,8 @@ main{max-width:1548px;margin:auto;padding:20px 24px 24px}.intro{display:flex;jus
 </script>
 
 
+
+
 </head>
 <body>
 <header class="masthead">
@@ -702,6 +711,8 @@ main{max-width:1548px;margin:auto;padding:20px 24px 24px}.intro{display:flex;jus
  <div class="edition"><strong id="edition-title">MEDEA · 2021</strong><span id="edition-note">Edición predeterminada</span><button type="button" class="link-light" id="about">Fuentes y metodología</button></div>
 </header>
 <main>
+ <div class="view-switch" role="group" aria-label="Vista del mapa"><button type="button" class="button" id="view-single" aria-pressed="true">Un año</button><button type="button" class="button quiet" id="view-compare" aria-pressed="false">Comparar 2011 y 2021</button></div>
+ <div id="single-view">
  <div class="intro"><p id="intro-text">Consulta el índice de privación y los indicadores que lo componen en las <strong>1.714 secciones censales</strong> de la Comunidad Autónoma del País Vasco.</p><span class="date" id="edition-date">Datos: 2021 · Publicación: 13/04/2023</span></div>
  <section class="controls" aria-label="Explorar el mapa">
   <label for="year">Año del índice<select id="year"><option value="2021" selected>2021 (por defecto)</option><option value="2011">2011</option></select></label>
@@ -734,6 +745,25 @@ main{max-width:1548px;margin:auto;padding:20px 24px 24px}.intro{display:flex;jus
   <details><summary>Actualidad, fuentes y preparación de los datos</summary><div id="provenance"></div></details>
  </section>
  <footer><span>Elaboración: Sendoa Ballesteros Peña · EHU · <a href="https://doi.org/10.5281/zenodo.25640241" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25640241</a><br>Fuente: Departamento de Salud del Gobierno Vasco · Open Data Euskadi · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span><a id="official-source" href="https://www.euskadi.eus/contenidos/estadistica/privacion2021/es_def/index.shtml" target="_blank" rel="noopener">Abrir conjunto oficial del año</a></footer>
+ </div>
+ <section id="comparison-view" aria-labelledby="comparison-title" hidden>
+  <div class="comparison-intro"><div><h2 id="comparison-title">2011 y 2021, en paralelo</h2><p>Mueve o amplía cualquiera de los mapas: el otro mostrará la misma zona y el mismo nivel de zoom.</p></div><span class="sync-badge">Navegación sincronizada</span></div>
+  <div class="comparison-controls">
+   <label for="comparison-search">Municipio o sección censal<input type="search" id="comparison-search" list="comparison-places" placeholder="Bilbao, Donostia, código censal…" autocomplete="off"><datalist id="comparison-places"></datalist></label>
+   <label for="comparison-territory">Territorio de la comparación<select id="comparison-territory"><option value="">Todo Euskadi</option><option value="Araba/Álava">Araba/Álava</option><option value="Bizkaia">Bizkaia</option><option value="Gipuzkoa">Gipuzkoa</option></select></label>
+   <label for="comparison-metric">Variable en ambos mapas<select id="comparison-metric"><option value="quintile">Quintiles oficiales</option><option value="index">Índice continuo</option></select></label>
+   <button type="button" class="button quiet" id="comparison-reset">Ver todo Euskadi en ambos mapas</button>
+  </div>
+  <div class="comparison-tools"><p id="comparison-status" role="status" aria-live="polite"></p><label class="checkbox"><input type="checkbox" id="comparison-basemap"> Callejero IGN en ambos mapas</label></div>
+  <p class="comparison-warning">Cada edición conserva sus límites censales. Los quintiles y los índices expresan privación relativa dentro de cada año; la comparación visual no mide un cambio absoluto ni garantiza que una sección con el mismo código mantenga sus límites.</p>
+  <div class="comparison-grid">
+   <section class="comparison-pane" aria-labelledby="comparison-heading-2011"><div class="comparison-heading"><h3 id="comparison-heading-2011">MEDEA 2011</h3><span id="comparison-count-2011"></span></div><div class="comparison-map" id="comparison-map-2011" role="region" aria-label="Mapa MEDEA 2011. El zoom y el desplazamiento se sincronizan con 2021."></div><div class="legend comparison-legend" id="comparison-legend-2011" aria-label="Leyenda de 2011"></div><p class="map-footnote" id="comparison-scale-2011"></p><div class="comparison-facts" id="comparison-facts-2011" aria-live="polite">Selecciona una sección de 2011 para consultar sus valores.</div><div class="comparison-downloads"><button type="button" class="button quiet" data-comparison-download="2011" data-format="csv">CSV 2011 del ámbito</button><button type="button" class="button quiet" data-comparison-download="2011" data-format="geojson">GeoJSON 2011 del ámbito</button></div></section>
+   <section class="comparison-pane" aria-labelledby="comparison-heading-2021"><div class="comparison-heading"><h3 id="comparison-heading-2021">MEDEA 2021</h3><span id="comparison-count-2021"></span></div><div class="comparison-map" id="comparison-map-2021" role="region" aria-label="Mapa MEDEA 2021. El zoom y el desplazamiento se sincronizan con 2011."></div><div class="legend comparison-legend" id="comparison-legend-2021" aria-label="Leyenda de 2021"></div><p class="map-footnote" id="comparison-scale-2021"></p><div class="comparison-facts" id="comparison-facts-2021" aria-live="polite">Selecciona una sección de 2021 para consultar sus valores.</div><div class="comparison-downloads"><button type="button" class="button quiet" data-comparison-download="2021" data-format="csv">CSV 2021 del ámbito</button><button type="button" class="button quiet" data-comparison-download="2021" data-format="geojson">GeoJSON 2021 del ámbito</button></div></section>
+  </div>
+  <p id="comparison-basemap-status" class="year-note" role="status" aria-live="polite" hidden></p>
+  <details class="comparison-sources"><summary>Fuentes y límites de la comparación</summary><p>2011: 1.742 secciones, con quintiles e índice continuo oficiales de <a href="https://www.geo.euskadi.eus/geoeuskadi/rest/services/U11/WMS_SALUD/MapServer/101" target="_blank" rel="noopener">geoEuskadi</a>. Las fuentes utilizadas no incluyen los porcentajes de sus cinco componentes ni los deciles.</p><p>2021: 1.714 secciones del <a href="https://www.euskadi.eus/contenidos/estadistica/privacion2021/es_def/index.shtml" target="_blank" rel="noopener">conjunto oficial de Open Data Euskadi</a>. La vista «Un año» permite explorar sus siete componentes y sus deciles.</p><p>En el índice continuo, cada mapa utiliza sus propios cortes de leyenda. Se conserva la discrepancia de Karrantza 4802202001: geoEuskadi publica quintil 5 en 2011 y el Excel del Atlas indica 4; se usa el valor de la capa cartográfica.</p></details>
+  <footer><span>Elaboración: Sendoa Ballesteros Peña · EHU · <a href="https://doi.org/10.5281/zenodo.25640241" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25640241</a><br>Datos: Departamento de Salud del Gobierno Vasco · CC BY 4.0</span></footer>
+ </section>
 </main>
 <dialog id="info-dialog"><div class="dialog-header"><h2 id="dialog-title"></h2><button class="button quiet" type="button" id="close-dialog">Cerrar</button></div><div id="dialog-body"></div></dialog>
 <noscript>Activa JavaScript para consultar el mapa. Los datos originales se pueden descargar desde Open Data Euskadi.</noscript>
@@ -902,7 +932,7 @@ function openDialog(title,html){$('dialog-title').textContent=title;$('dialog-bo
 function openVariable(k){openDialog(variables[k].label,variableHtml(k));}
 function download(content,filename,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
 function downloadCsv(){const keys=['year','code','municipality','municipalityCode','territory',...Object.keys(variables)],headers=['ano','codigo_seccion','municipio','codigo_municipio','territorio',...Object.keys(variables)];const cell=v=>'"'+String(v??'').replaceAll('"','""')+'"';const content='\ufeff'+headers.map(cell).join(';')+'\r\n'+scopeFeatures().map(f=>keys.map(k=>cell(k==='year'?state.year:typeof f.properties[k]==='number'?String(f.properties[k]).replace('.',','):f.properties[k])).join(';')).join('\r\n');download(content,'medea-'+state.year+'-'+(state.municipality||state.territory||'euskadi')+'.csv','text/csv;charset=utf-8');updateStatus('CSV descargado: '+scopeFeatures().length+' secciones');}
-function saveHash(){const params=new URLSearchParams();if(state.year!=='2021')params.set('ano',state.year);if(state.metric!==qKey)params.set('variable',state.metric);if(state.territory)params.set('territorio',state.territory);if(state.municipality)params.set('municipio',state.municipality);if(state.selected)params.set('seccion',state.selected);const h=params.toString();try{history.replaceState(null,'',location.pathname+location.search+(h?'#'+h:''));}catch{}}
+function saveHash(){if(new URLSearchParams(location.hash.slice(1)).get('vista')==='paralelo')return;const params=new URLSearchParams();if(state.year!=='2021')params.set('ano',state.year);if(state.metric!==qKey)params.set('variable',state.metric);if(state.territory)params.set('territorio',state.territory);if(state.municipality)params.set('municipio',state.municipality);if(state.selected)params.set('seccion',state.selected);const h=params.toString();try{history.replaceState(null,'',location.pathname+location.search+(h?'#'+h:''));}catch{}}
 function restoreHash(){const p=new URLSearchParams(location.hash.slice(1));state.year=p.get('ano')==='2011'?'2011':'2021';loadYear(state.year);state.metric=qKey;state.territory='';state.municipality='';state.selected=null;$('search').value='';if(variables[p.get('variable')])state.metric=p.get('variable');if(['Araba/Álava','Bizkaia','Gipuzkoa'].includes(p.get('territorio')))state.territory=p.get('territorio');const muni=municipalities.find(m=>m.code===p.get('municipio'));if(muni){state.municipality=muni.code;state.territory=muni.territory;$('search').value=muni.name}const selected=byCode.get(p.get('seccion'));if(selected){state.selected=selected.properties.code;state.municipality=selected.properties.municipalityCode;state.territory=selected.properties.territory;$('search').value=selected.properties.code+' · '+selected.properties.municipality;}$('territory').value=state.territory;$('metric').value=state.metric;}
 $('about').onclick=()=>openDialog('Fuentes y metodología · '+state.year,provenanceHtml());$('close-dialog').onclick=()=>$('info-dialog').close();$('info-dialog').onclick=e=>{if(e.target===$('info-dialog')){const r=$('info-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('info-dialog').close()}};
 $('year').onchange=()=>setYear($('year').value);
@@ -914,6 +944,161 @@ $('csv').onclick=downloadCsv;$('geojson').onclick=()=>{download(JSON.stringify({
 window.addEventListener('hashchange',()=>{restoreHash();renderEdition();updatePlaces();renderMap(true)});
 restoreHash();renderEdition();updatePlaces();renderMap(true);if(state.selected)selectSection(state.selected,true);
 new ResizeObserver(()=>map.invalidateSize({pan:false})).observe($('map'));
+})();
+
+</script>
+<script>
+(function(root,factory){
+ 'use strict';
+ const api=factory();
+ if(typeof module==='object'&&module.exports)module.exports=api;
+ else root.MEDEA_MAP_SYNC=api;
+})(typeof window==='undefined'?{}:window,function(){
+ 'use strict';
+ function syncMaps(left,right){
+  let locked=false,active=true;
+  function syncFrom(source){
+   if(locked||!active)return;
+   const target=source===left?right:left;
+   const center=source.getCenter(),zoom=source.getZoom(),other=target.getCenter();
+   if(target.getZoom()===zoom&&Math.abs(center.lat-other.lat)<1e-9&&Math.abs(center.lng-other.lng)<1e-9)return;
+   locked=true;
+   try{target.stop();target.setView([center.lat,center.lng],zoom,{animate:false});}
+   finally{locked=false;}
+  }
+  const fromLeft=()=>syncFrom(left),fromRight=()=>syncFrom(right);
+  left.on('move zoom',fromLeft);right.on('move zoom',fromRight);
+  syncFrom(left);
+  return {syncFrom,stop(){active=false;left.off('move zoom',fromLeft);right.off('move zoom',fromRight);}};
+ }
+ return {syncMaps};
+});
+
+</script>
+<script>
+'use strict';
+(() => {
+const $=id=>document.getElementById(id), datasets=window.MEDEA_DATASETS;
+if(!window.L||!datasets?.[2011]||!datasets?.[2021]||!window.MEDEA_MAP_SYNC)return;
+const years=['2011','2021'], colors=['#fff0cc','#f8cb8b','#e89055','#c04b3d','#7f1d34'];
+const labels=['Menor privación','Privación baja','Privación intermedia','Privación alta','Mayor privación'];
+const keys={2011:{q:'PRIVMED15',i:'PRIVMED1'},2021:{q:'PRIV21_15',i:'PRIV21'}};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}):'Sin dato';
+const normalize=v=>String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const features=Object.fromEntries(years.map(y=>[y,datasets[y].data.features]));
+const municipalities=[...new Map(years.flatMap(y=>features[y]).map(f=>[f.properties.municipalityCode,f.properties])).values()].sort((a,b)=>a.municipality.localeCompare(b.municipality,'es'));
+const breaks=Object.fromEntries(years.map(y=>{const a=features[y].map(f=>f.properties[keys[y].i]).filter(Number.isFinite).sort((a,b)=>a-b);return [y,[.2,.4,.6,.8].map(p=>{const t=(a.length-1)*p,i=Math.floor(t);return a[i]+(a[Math.min(i+1,a.length-1)]-a[i])*(t-i)})]}));
+const aliases={bilbao:'48020',bilbo:'48020',donostia:'20069','san sebastian':'20069','donostia-san sebastian':'20069',vitoria:'01059',gasteiz:'01059','vitoria-gasteiz':'01059'};
+let active=false,maps={},layers={},outlines={},tiles={},sync,observer,saveTimer,resizeFrame,singleHash='',singleAbout;
+let state={territory:'',municipality:'',metric:'quintile',selected:{2011:null,2021:null}};
+const inScope=f=>(!state.territory||f.properties.territory===state.territory)&&(!state.municipality||f.properties.municipalityCode===state.municipality);
+function color(f,y){const v=f.properties[keys[y][state.metric==='index'?'i':'q']];if(!Number.isFinite(v))return '#d6dfe3';const bin=state.metric==='quintile'?Math.max(0,Math.min(4,v-1)):breaks[y].filter(b=>v>b).length;return colors[bin]}
+function style(f,y){return {color:'#58717d',weight:.55,fillColor:color(f,y),fillOpacity:$('comparison-basemap').checked?.64:.9}}
+function saveHash(){
+ if(!active)return;
+ const p=new URLSearchParams({vista:'paralelo'});
+ if(state.metric==='index')p.set('variable','indice');
+ if(state.territory)p.set('territorio',state.territory);
+ if(state.municipality)p.set('municipio',state.municipality);
+ const c=maps[2011].getCenter();p.set('lat',c.lat.toFixed(5));p.set('lng',c.lng.toFixed(5));p.set('zoom',maps[2011].getZoom());
+ history.replaceState(null,'','#'+p.toString());
+}
+function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(saveHash,150)}
+function drawFacts(y,f){
+ state.selected[y]=f||null;
+ outlines[y].clearLayers();
+ if(!f){$('comparison-facts-'+y).textContent='Selecciona una sección de '+y+' para consultar sus valores.';return;}
+ L.geoJSON(f,{style:{color:'#003d59',weight:3,fillOpacity:0,interactive:false}}).addTo(outlines[y]);
+ const p=f.properties,q=p[keys[y].q],i=p[keys[y].i];
+ $('comparison-facts-'+y).innerHTML='<h4>'+esc(p.municipality)+'</h4><p>Sección '+esc(p.code)+' · '+esc(p.territory)+'</p><dl><div><dt>Quintil oficial</dt><dd>'+esc(q)+' / 5</dd></div><div><dt>Índice continuo</dt><dd>'+fmt(i,3)+'</dd></div></dl>'+(y==='2011'&&p.code==='4802202001'?'<p class="warning">geoEuskadi: quintil 5; Excel del Atlas: 4. Se conserva el dato cartográfico.</p>':'');
+}
+function render(){
+ if(!active)return;
+ for(const y of years){
+  if(layers[y])maps[y].removeLayer(layers[y]);
+  const scoped=features[y].filter(inScope);
+  layers[y]=L.geoJSON(scoped,{style:f=>style(f,y),onEachFeature(f,layer){const p=f.properties;layer.bindTooltip('<strong>'+esc(p.municipality)+' · '+y+'</strong><br>Sección '+esc(p.code)+'<br>Quintil '+esc(p[keys[y].q])+' · Índice '+fmt(p[keys[y].i],3));layer.on('click',()=>drawFacts(y,f));}}).addTo(maps[y]);
+  outlines[y].bringToFront();
+  $('comparison-count-'+y).textContent=scoped.length.toLocaleString('es-ES')+' secciones';
+  $('comparison-legend-'+y).innerHTML=colors.map((c,i)=>{const b=breaks[y];const title=state.metric==='quintile'?'Q'+(i+1):(i===0?'≤ '+fmt(b[0]):i===4?'> '+fmt(b[3]):fmt(b[i-1])+' a '+fmt(b[i]));return '<div class="legend-item"><span class="legend-swatch" style="background:'+c+'"></span><strong>'+title+'</strong>'+(state.metric==='quintile'?labels[i]:'')+'</div>'}).join('');
+  $('comparison-scale-'+y).textContent=state.metric==='quintile'?'Quintiles oficiales de '+y+'. Se conservan al filtrar.':'Índice '+y+': cortes P20, P40, P60 y P80 de esa edición. Son intervalos de color; no se recalculan al filtrar.';
+ }
+ const municipality=municipalities.find(m=>m.municipalityCode===state.municipality);
+ $('comparison-status').textContent=(municipality?.municipality||state.territory||'Todo Euskadi')+' · Misma zona y zoom en ambos mapas';
+ scheduleSave();
+}
+function fit(featuresToFit){if(featuresToFit.length){const bounds=L.geoJSON(featuresToFit).getBounds();if(bounds.isValid())maps[2011].fitBounds(bounds,{padding:[18,18],maxZoom:14,animate:false});}}
+function clearSelections(){years.forEach(y=>drawFacts(y,null))}
+function search(){
+ const query=normalize($('comparison-search').value);if(!query)return;
+ const code=query.match(/\b\d{10}\b/)?.[0];
+ if(code){
+  const found=years.flatMap(y=>features[y].filter(f=>f.properties.code===code));
+  if(!found.length){$('comparison-status').textContent='No se encuentra ese código en 2011 ni en 2021.';return;}
+  state.municipality=found[0].properties.municipalityCode;state.territory='';$('comparison-territory').value='';
+  render();years.forEach(y=>drawFacts(y,features[y].find(f=>f.properties.code===code)));fit(found);return;
+ }
+ const muniCode=aliases[query]||query.match(/\b\d{5}\b/)?.[0];
+ const exact=municipalities.find(m=>m.municipalityCode===muniCode||normalize(m.municipality)===query||normalize(m.municipality+' · '+m.municipalityCode)===query);
+ const matches=exact?[exact]:municipalities.filter(m=>normalize(m.municipality).includes(query));
+ if(matches.length!==1){$('comparison-status').textContent=matches.length?'Hay varios municipios. Elige uno de la lista.':'No se encuentra el municipio. Prueba su nombre o el código de una sección.';return;}
+ state.municipality=matches[0].municipalityCode;state.territory='';$('comparison-territory').value='';clearSelections();render();fit(years.flatMap(y=>features[y].filter(inScope)));
+}
+function setHeader(){
+ $('edition-title').textContent='MEDEA · 2011 / 2021';$('edition-note').textContent='Comparación sincronizada';
+ $('about').onclick=()=>{$('dialog-title').textContent='Fuentes y límites de la comparación';$('dialog-body').innerHTML=document.querySelector('.comparison-sources').innerHTML.replace(/<summary>[\s\S]*?<\/summary>/,'');$('info-dialog').showModal();};
+}
+function enter(){
+ if(active)return;
+ singleHash=location.hash;singleAbout=$('about').onclick;
+ const p=new URLSearchParams(location.hash.slice(1));
+ state={territory:['Araba/Álava','Bizkaia','Gipuzkoa'].includes(p.get('territorio'))?p.get('territorio'):'',municipality:municipalities.some(m=>m.municipalityCode===p.get('municipio'))?p.get('municipio'):'',metric:p.get('variable')==='indice'?'index':'quintile',selected:{2011:null,2021:null}};
+ active=true;$('single-view').hidden=true;$('comparison-view').hidden=false;
+ $('view-single').classList.add('quiet');$('view-single').setAttribute('aria-pressed','false');$('view-compare').classList.remove('quiet');$('view-compare').setAttribute('aria-pressed','true');setHeader();
+ $('comparison-territory').value=state.territory;$('comparison-metric').value=state.metric;$('comparison-search').value='';
+ $('comparison-places').innerHTML=municipalities.map(m=>'<option value="'+esc(m.municipality+' · '+m.municipalityCode)+'"></option>').join('');
+ for(const y of years){
+  maps[y]=L.map('comparison-map-'+y,{preferCanvas:true,minZoom:7,maxZoom:19,zoomSnap:.25,zoomAnimation:false}).setView([43.01,-2.62],8.25);
+  maps[y].attributionControl.setPrefix(false);maps[y].attributionControl.addAttribution('Datos '+y+': <a href="'+esc(datasets[y].meta.sourceUrl)+'" target="_blank" rel="noopener">Gobierno Vasco</a> · CC BY 4.0');
+  L.control.scale({imperial:false,position:'bottomleft'}).addTo(maps[y]);
+  for(const [name,lat,lng] of [['Bilbao',43.263,-2.935],['Donostia / San Sebastián',43.319,-1.981],['Vitoria-Gasteiz',42.846,-2.673]])L.marker([lat,lng],{interactive:false,icon:L.divIcon({className:'town-label',html:esc(name),iconSize:[150,20],iconAnchor:[0,0]})}).addTo(maps[y]);
+  outlines[y]=L.featureGroup().addTo(maps[y]);
+  tiles[y]=L.tileLayer('https://tms-ign-base.idee.es/1.0.0/IGNBaseTodo/{z}/{x}/{-y}.jpeg',{maxNativeZoom:17,maxZoom:19,attribution:'Callejero: IGN / SCNE · CC BY 4.0'});
+  tiles[y].on('tileerror',()=>{$('comparison-basemap-status').hidden=false;$('comparison-basemap-status').textContent='No se ha podido cargar parte del callejero IGN. Revisa la conexión. Los datos MEDEA siguen disponibles.';});
+  maps[y].on('moveend',scheduleSave);
+ }
+ sync=window.MEDEA_MAP_SYNC.syncMaps(maps[2011],maps[2021]);
+ render();clearSelections();
+ const lat=Number(p.get('lat')),lng=Number(p.get('lng')),zoom=Number(p.get('zoom'));
+ if(p.has('lat')&&p.has('lng')&&p.has('zoom')&&Number.isFinite(lat)&&Math.abs(lat)<=85&&Number.isFinite(lng)&&Math.abs(lng)<=180&&zoom>=7&&zoom<=19)maps[2011].setView([lat,lng],zoom,{animate:false});
+ else fit(years.flatMap(y=>features[y].filter(inScope)));
+ if($('comparison-basemap').checked)years.forEach(y=>tiles[y].addTo(maps[y]));
+ if(window.ResizeObserver){observer=new ResizeObserver(()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{if(!active)return;const c=maps[2011].getCenter(),z=maps[2011].getZoom();years.forEach(y=>maps[y].invalidateSize({pan:false}));maps[2011].setView(c,z,{animate:false});sync.syncFrom(maps[2011]);});});years.forEach(y=>observer.observe($('comparison-map-'+y)));}
+}
+function exit(){
+ if(!active)return;
+ active=false;clearTimeout(saveTimer);cancelAnimationFrame(resizeFrame);observer?.disconnect();sync?.stop();years.forEach(y=>maps[y].remove());maps={};layers={};outlines={};tiles={};
+ $('single-view').hidden=false;$('comparison-view').hidden=true;$('view-single').classList.remove('quiet');$('view-single').setAttribute('aria-pressed','true');$('view-compare').classList.add('quiet');$('view-compare').setAttribute('aria-pressed','false');
+ const restored=new URLSearchParams(singleHash.slice(1));if(restored.get('vista')==='paralelo'){restored.delete('vista');restored.delete('lat');restored.delete('lng');restored.delete('zoom');restored.delete('variable');}
+ const hash=restored.toString();history.replaceState(null,'',location.pathname+location.search+(hash?'#'+hash:''));
+ $('about').onclick=singleAbout;window.dispatchEvent(new HashChangeEvent('hashchange'));
+}
+function download(y,format){
+ const scoped=features[y].filter(inScope).map(f=>({...f,properties:{...f.properties,year:Number(y)}}));let text,type;
+ if(format==='geojson'){text=JSON.stringify({type:'FeatureCollection',features:scoped});type='application/geo+json';}
+ else{const fields=['year',...Object.keys(features[y][0].properties).filter(k=>k!=='year')];const quote=v=>'"'+String(typeof v==='number'?String(v).replace('.',','):v??'').replaceAll('"','""')+'"';text='\ufeff'+fields.join(';')+'\r\n'+scoped.map(f=>fields.map(k=>quote(f.properties[k])).join(';')).join('\r\n');type='text/csv;charset=utf-8';}
+ const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download='medea-'+y+'-comparacion'+(state.municipality?'-'+state.municipality:state.territory?'-'+normalize(state.territory).replace(/[^a-z0-9]/g,'-'):'-euskadi')+'.'+format;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('view-single').addEventListener('click',exit);$('view-compare').addEventListener('click',enter);
+$('comparison-metric').addEventListener('change',()=>{state.metric=$('comparison-metric').value;render()});
+$('comparison-territory').addEventListener('change',()=>{state.territory=$('comparison-territory').value;state.municipality='';$('comparison-search').value='';clearSelections();render();fit(years.flatMap(y=>features[y].filter(inScope)))});
+$('comparison-reset').addEventListener('click',()=>{state.territory='';state.municipality='';$('comparison-territory').value='';$('comparison-search').value='';clearSelections();render();fit(years.flatMap(y=>features[y]))});
+$('comparison-search').addEventListener('change',search);$('comparison-search').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();search()}});
+$('comparison-basemap').addEventListener('change',()=>{const show=$('comparison-basemap').checked;$('comparison-basemap-status').hidden=true;years.forEach(y=>{if(show)tiles[y].addTo(maps[y]);else maps[y].removeLayer(tiles[y]);layers[y].setStyle(f=>style(f,y))})});
+document.querySelectorAll('[data-comparison-download]').forEach(button=>button.addEventListener('click',()=>download(button.dataset.comparisonDownload,button.dataset.format)));
+window.addEventListener('hashchange',()=>{if(new URLSearchParams(location.hash.slice(1)).get('vista')==='paralelo'){if(active){active=false;clearTimeout(saveTimer);observer?.disconnect();sync?.stop();years.forEach(y=>maps[y].remove());}enter();}else if(active){singleHash=location.hash;exit();}});
+if(new URLSearchParams(location.hash.slice(1)).get('vista')==='paralelo')enter();
 })();
 
 </script>

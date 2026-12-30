@@ -8,9 +8,9 @@ authors:
     affiliation: "Universidad del País Vasco (EHU)"
     email: "sendoa.ballesteros@ehu.eus"
     orcid: "https://orcid.org/0000-0001-5344-6880"
-version: "3.0.1"
+version: "3.1.0"
 doi: 10.5281/zenodo.25640241
 date-released: 2026-12-30
 url: "https://github.com/sendoaballesteros/Mapa-interactivo-MEDEA-Euskadi-2021"
 license: CC-BY-4.0
-abstract: "Visor interactivo de MEDEA Euskadi con selector de año: 2021 por defecto (1.714 secciones y siete componentes) o 2011 (1.742 secciones con quintiles e índice continuo). Cada edición utiliza sus datos y cartografía oficiales. Incluye búsqueda, filtros, fuentes y descargas CSV y GeoJSON."
+abstract: "Visor interactivo de MEDEA Euskadi con selector de año: 2021 por defecto (1.714 secciones y siete componentes) o 2011 (1.742 secciones con quintiles e índice continuo). Incluye comparación opcional en paralelo con zoom y desplazamiento sincronizados. Cada edición utiliza sus datos y cartografía oficiales. Incluye búsqueda, filtros, fuentes y descargas CSV y GeoJSON."

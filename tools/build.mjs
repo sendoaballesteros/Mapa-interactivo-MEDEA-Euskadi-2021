@@ -13,6 +13,8 @@ let html=read('src/index.html')
  .replace('<script defer src="vendor/leaflet.js"></script>',()=>'<script>\n'+read('src/vendor/leaflet.js')+'\n</script>')
  .replace('<script defer src="data.js"></script>','')
  .replace('<script defer src="app.js"></script>','')
- .replace('</body>',()=>'<script>\n'+script+'\n</script>\n<script>\n'+read('src/app.js')+'\n</script>\n</body>');
+ .replace('<script defer src="map-sync.js"></script>','')
+ .replace('<script defer src="comparison.js"></script>','')
+ .replace('</body>',()=>'<script>\n'+script+'\n</script>\n'+['app.js','map-sync.js','comparison.js'].map(name=>'<script>\n'+read('src/'+name)+'\n</script>').join('\n')+'\n</body>');
 for(const name of ['index.html','mapa-medea-euskadi.html'])fs.writeFileSync(path.join(root,name),html);
 console.log(`HTML completo: ${(Buffer.byteLength(html)/1024/1024).toFixed(2)} MiB. 2021: ${editions[2021].data.features.length}; 2011: ${editions[2011].data.features.length}.`);
