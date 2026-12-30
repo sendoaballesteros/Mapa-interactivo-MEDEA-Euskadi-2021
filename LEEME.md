@@ -2,7 +2,7 @@
 
 Elaborado por **Sendoa Ballesteros Peña**, Universidad del País Vasco (EHU). Contacto: sendoa.ballesteros@ehu.eus. Elaboración del visor: 2026.
 
-**[Abrir el visor](https://sendoaballesteros.github.io/Mapa-interactivo-MEDEA-Euskadi-2021/)** · Versión del software: **3.0.1**.
+**[Abrir el visor](https://sendoaballesteros.github.io/Mapa-interactivo-MEDEA-Euskadi-2021/)** · Versión del software: **3.1.0**.
 
 DOI general, que representa todas las versiones y conduce a la más reciente: **[10.5281/zenodo.25640241](https://doi.org/10.5281/zenodo.25640241)**.
 
@@ -26,6 +26,14 @@ El año también se guarda en el enlace: #ano=2011. Los enlaces anteriores sin a
 | 2011 | 1.742 | Capa oficial MEDEA 2011 de geoEuskadi | Quintiles e índice continuo; sin deciles ni porcentajes de componentes en las fuentes localizadas |
 
 Los dos índices expresan privación relativa dentro de su edición. Sus valores y quintiles no deben restarse como medida de cambio absoluto. Los límites de las secciones pueden variar, aunque compartan código.
+
+## Comparación opcional de 2011 y 2021
+
+El visor abre la vista individual de **2021**. Pulsa **«Comparar 2011 y 2021»** para mostrar los dos mapas. El de 2011 queda a la izquierda y el de 2021 a la derecha; en móvil se apilan para conservar un ancho legible. El zoom y el desplazamiento se sincronizan al mover cualquiera de ellos. El botón «Un año» devuelve la vista individual y su selección anterior.
+
+La comparación tiene un buscador común, filtros por territorio y municipio, y permite elegir quintiles oficiales o índice continuo. Cada mapa conserva su leyenda, ficha de sección y descargas CSV/GeoJSON. En el índice continuo, los intervalos de color proceden de cada edición. No se calculan diferencias absolutas entre índices ni se igualan límites censales.
+
+El [enlace directo a la comparación](https://sendoaballesteros.github.io/Mapa-interactivo-MEDEA-Euskadi-2021/#vista=paralelo) abre esa vista de forma explícita. Su dirección conserva la zona, el zoom, el filtro y la variable. El enlace general sigue abriendo 2021.
 
 ## Qué permite en la edición 2021
 
