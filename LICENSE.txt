@@ -16,6 +16,13 @@ capa MEDEA 2011. Nombres municipales: Atlas de Euskadi. El catálogo oficial
 de Open Data Euskadi declara licencia CC BY 4.0. Se conservan las fuentes
 y la discrepancia del quintil de la sección 4802202001 en la documentación.
 
+COMPROBACIÓN GEOMÉTRICA
+
+La herramienta de preparación incluye polygon-clipping 0.15.7 (MIT),
+splaytree (MIT), robust-predicates (Unlicense) y auxiliares de Microsoft
+(Apache 2.0). Se conservan sus avisos y licencias en tools/vendor/.
+El informe geométrico no certifica cambios administrativos de secciones.
+
 LICENCIA DEL MATERIAL PROPIO
 
 Las aportaciones propias de este proyecto, incluidos el diseño del visor,

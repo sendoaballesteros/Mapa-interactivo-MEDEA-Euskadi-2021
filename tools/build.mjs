@@ -1,11 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {buildBoundaries} from './build-boundaries.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8').replaceAll('\r\n','\n');
 const json=p=>JSON.parse(read(p));
 const editions=Object.fromEntries(['2021','2011'].map(year=>[year,{data:json(`medea-euskadi-${year}.geojson`),meta:json(`metadatos-${year}.json`)}]));
-const script='window.MEDEA_DATASETS='+JSON.stringify(editions).replaceAll('<','\\u003c')+';\n';
+const boundaries=buildBoundaries();
+const script='window.MEDEA_DATASETS='+JSON.stringify(editions).replaceAll('<','\\u003c')+';\nwindow.MEDEA_BOUNDARIES='+JSON.stringify(boundaries).replaceAll('<','\\u003c')+';\n';
 fs.writeFileSync(path.join(root,'src/data.js'),script);
 let html=read('src/index.html')
  .replace('<link rel="stylesheet" href="vendor/leaflet.css">',()=>'<style>\n'+read('src/vendor/leaflet.css')+'\n</style>')

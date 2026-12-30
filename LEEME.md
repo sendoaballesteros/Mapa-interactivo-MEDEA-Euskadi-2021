@@ -2,7 +2,7 @@
 
 Elaborado por **Sendoa Ballesteros Peña**, Universidad del País Vasco (EHU). Contacto: sendoa.ballesteros@ehu.eus. Elaboración del visor: 2026.
 
-**[Abrir el visor](https://sendoaballesteros.github.io/Mapa-interactivo-MEDEA-Euskadi-2021/)** · Versión del software: **3.1.0**.
+**[Abrir el visor](https://sendoaballesteros.github.io/Mapa-interactivo-MEDEA-Euskadi-2021/)** · Versión del software: **3.2.0**.
 
 DOI general, que representa todas las versiones y conduce a la más reciente: **[10.5281/zenodo.25640241](https://doi.org/10.5281/zenodo.25640241)**.
 
@@ -31,7 +31,11 @@ Los dos índices expresan privación relativa dentro de su edición. Sus valores
 
 El visor abre la vista individual de **2021**. Pulsa **«Comparar 2011 y 2021»** para mostrar los dos mapas. El de 2011 queda a la izquierda y el de 2021 a la derecha; en móvil se apilan para conservar un ancho legible. El zoom y el desplazamiento se sincronizan al mover cualquiera de ellos. El botón «Un año» devuelve la vista individual y su selección anterior.
 
-La comparación tiene un buscador común, filtros por territorio y municipio, y permite elegir quintiles oficiales o índice continuo. Cada mapa conserva su leyenda, ficha de sección y descargas CSV/GeoJSON. En el índice continuo, los intervalos de color proceden de cada edición. No se calculan diferencias absolutas entre índices ni se igualan límites censales.
+La comparación tiene un buscador común, filtros por territorio y municipio, y permite elegir quintiles oficiales o índice continuo. Cada mapa conserva su leyenda y descargas CSV/GeoJSON. Seleccionar una sección en cualquiera de los mapas resalta el mismo código en ambos y muestra una **ficha conjunta** con los valores de 2011 y 2021. La ventana sobre el mapa también reúne ambos valores. En el índice continuo, los intervalos de color proceden de cada edición. No se calculan diferencias absolutas entre índices ni se igualan límites censales.
+
+La ficha comprueba los límites mediante el área de **intersección dividida por el área de unión** de las dos geometrías, en una proyección cilíndrica equivalente esférica (radio 6.371.008,8 m). Una coincidencia de al menos **99,9 %** se etiqueta «Límites prácticamente coincidentes»; por debajo se indica «Límites distintos entre cartografías». Se muestran las superficies aproximadas y qué porcentaje de cada edición es común. El umbral admite pequeñas diferencias de representación y **no certifica cambios administrativos**. Un mismo código puede conservarse con una geometría diferente.
+
+Si el código solo aparece en un año, se indica «Sin correspondencia por código» y no se asigna otra sección. Un fallo geométrico se muestra como «Límites sin verificar». El informe [comparacion-limites-2011-2021.json](comparacion-limites-2011-2021.json) contiene los resultados reproducibles: 1.681 códigos presentes en ambas ediciones y 94 presentes solo en una; 740 tienen coincidencia aproximada y 941 geometrías distintas según el umbral. Esta comprobación no sustituye un historial oficial de cambios censales ni una tabla de correspondencias.
 
 El [enlace directo a la comparación](https://sendoaballesteros.github.io/Mapa-interactivo-MEDEA-Euskadi-2021/#vista=paralelo) abre esa vista de forma explícita. Su dirección conserva la zona, el zoom, el filtro y la variable. El enlace general sigue abriendo 2021.
 
@@ -110,7 +114,7 @@ medea-euskadi-2011.csv y medea-euskadi-2011.geojson contienen los datos de esa e
 
 ## Desarrollo y comprobación
 
-Requiere Node.js 22 o posterior; no hay dependencias de npm.
+Requiere Node.js 22 o posterior. Las bibliotecas necesarias están incluidas; no hace falta instalar paquetes. La preparación geométrica utiliza [polygon-clipping 0.15.7](https://github.com/mfogel/polygon-clipping), con sus licencias en `tools/vendor/`. El navegador utiliza el informe precalculado y funciona sin conexión.
 
 ```sh
 node tools/build.mjs

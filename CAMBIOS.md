@@ -1,3 +1,14 @@
+# Versión 3.2.0 · 30 de diciembre de 2026
+
+- Seleccionar una sección en cualquiera de los mapas abre una ficha conjunta de 2011 y 2021, emparejada por el código completo y resaltada en ambos mapas.
+- Ventana sobre el mapa con los valores de ambos años y acceso a la ficha completa.
+- Comprobación reproducible del solapamiento geométrico, con superficie por año y porcentajes de área común.
+- Estados explícitos: límites prácticamente coincidentes (intersección/unión de al menos el 99,9 %), distintos entre cartografías, sin correspondencia por código o sin verificar.
+- El cálculo no certifica cambios administrativos ni asigna equivalencias entre códigos distintos. No se calculan diferencias absolutas entre índices.
+- Selección de sección y año de origen conservados en el enlace de comparación.
+- Informe geométrico descargable en el repositorio y siete nuevas pruebas automáticas.
+- La vista individual de 2021 sigue siendo la predeterminada.
+
 # Versión 3.1.0 · 30 de diciembre de 2026
 
 - Comparación opcional de 2011 y 2021 en dos mapas con zoom y desplazamiento sincronizados en ambas direcciones.
