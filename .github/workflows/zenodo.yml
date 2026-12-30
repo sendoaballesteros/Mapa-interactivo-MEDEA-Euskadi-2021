@@ -1,0 +1,39 @@
+name: Publicar versión en Zenodo
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Etiqueta de la versión publicada en GitHub, por ejemplo v3.0.0
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: zenodo-medea-25640241
+  cancel-in-progress: false
+jobs:
+  archive:
+    if: github.event_name == 'workflow_dispatch' || (!github.event.release.prerelease && !github.event.release.draft)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check src/app.js
+      - run: node tools/build.mjs
+      - run: node --test tests/*.test.mjs
+      - name: Crear paquete de la versión exacta
+        run: git archive --format=zip --output=release.zip HEAD
+      - name: Publicar conservando el DOI general
+        run: node tools/publish-zenodo.mjs
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          RELEASE_ARCHIVE: release.zip

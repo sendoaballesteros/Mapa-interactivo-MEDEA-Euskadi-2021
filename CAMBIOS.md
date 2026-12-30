@@ -1,3 +1,15 @@
+# Versión 3.0.0 · 29 de diciembre de 2026
+
+- Selector de año: 2021 por defecto y 2011.
+- Datos y cartografía oficiales de 1.742 secciones de 2011; se mantienen sin cambios las 1.714 de 2021.
+- Variables, fichas, fuentes, estadísticas, filtros y descargas adaptados al año activo.
+- Año incluido en los enlaces y en las exportaciones del visor; compatibilidad con enlaces anteriores.
+- Nota de comparabilidad y documentación de los componentes no publicados de 2011.
+- Discrepancia de Karrantza 4802202001 documentada: se conserva el quintil 5 de geoEuskadi.
+- DOI general 10.5281/zenodo.25640241 en el visor, licencia y cita.
+- Código editable, compilación reproducible y pruebas automáticas.
+- Flujo preparado para actualizar la serie DOI existente al publicar releases, con el secreto ZENODO_TOKEN.
+
 # Cambios de esta revisión
 
 - Sustituido el servidor de teselas de OpenStreetMap por el Mapa Base de España del IGN / SCNE para resolver el error 403 al abrir el HTML como archivo local. El callejero sigue necesitando conexión a internet.

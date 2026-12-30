@@ -1,0 +1,31 @@
+{
+  "title": "Índice de privación socioeconómica de Euskadi 2011",
+  "referenceYear": 2011,
+  "published": "2021-10-08",
+  "checked": "2026-12-29",
+  "sections": 1742,
+  "municipalities": 251,
+  "source": "Departamento de Salud del Gobierno Vasco · geoEuskadi · Atlas de Euskadi",
+  "licence": "CC BY 4.0",
+  "sourceUrl": "https://www.euskadi.eus/indice-privacion-socioeconomica-c-euskadi-secciones-censales/web01-s1ezaleh/es/",
+  "methodUrl": "https://atlaseuskadi.com/socioeconomicos/2011/01_privacion_socioeconomica.html",
+  "xlsxUrl": "https://atlaseuskadi.com/documentos/3_bases_datos/bases_datos/SOCIOECONOMICOS/PRIVACION_ECONOMICA_MEDEA.xlsx",
+  "geometryUrl": "https://www.geo.euskadi.eus/geoeuskadi/rest/services/U11/WMS_SALUD/MapServer/101",
+  "geometrySource": "Capa oficial MEDEA 2011 de geoEuskadi. Exportación GeoJSON con outSR=4326 y geometryPrecision=6. No se simplifican polígonos.",
+  "componentNames": [
+    "Trabajo manual en la población ocupada",
+    "Desempleo en la población activa",
+    "Contratos eventuales en la población ocupada",
+    "Instrucción insuficiente",
+    "Instrucción insuficiente en jóvenes de 16 a 29 años"
+  ],
+  "limitations": "Las fuentes descargadas de 2011 publican el quintil y el índice continuo, pero no los cinco porcentajes por sección ni los deciles. El visor no estima esos valores. Las geometrías de 2011 y 2021 difieren; un código coincidente no garantiza que la sección conserve sus límites.",
+  "sourceDiscrepancies": [
+    {
+      "code": "4802202001",
+      "atlasQuintile": 4,
+      "geoEuskadiQuintile": 5
+    }
+  ],
+  "sourceDecision": "El índice continuo y el quintil se toman de la misma capa oficial de geoEuskadi. La tabla del Atlas solo aporta el nombre del municipio. Para 4802202001, geoEuskadi publica quintil 5 y el Excel del Atlas quintil 4; se conserva el 5 de la capa cartográfica."
+}

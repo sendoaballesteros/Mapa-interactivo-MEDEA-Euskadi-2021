@@ -2,19 +2,32 @@
 
 Elaborado por **Sendoa Ballesteros Peña**, Universidad del País Vasco (EHU). Contacto: sendoa.ballesteros@ehu.eus. Elaboración del visor: 2026.
 
-Registro en Zenodo (v2): **[DOI: 10.5281/zenodo.25641162](https://doi.org/10.5281/zenodo.25641162)**.
+**[Abrir el visor](https://sendoaballesteros.github.io/Mapa-interactivo-MEDEA-Euskadi-2021/)** · Versión del software: **3.0.0**.
 
-Cita recomendada: Ballesteros Peña, Sendoa (2026). *Mapa interactivo MEDEA Euskadi (2021)* (v2). Zenodo. https://doi.org/10.5281/zenodo.25641162
+DOI general, que representa todas las versiones y conduce a la más reciente: **[10.5281/zenodo.25640241](https://doi.org/10.5281/zenodo.25640241)**.
 
-El DOI identifica el registro depositado en Zenodo. Las correcciones posteriores del visor local o del repositorio no modifican por sí solas ese registro; para citar una revisión concreta debe utilizarse el DOI de la versión correspondiente.
+Cita general recomendada: Ballesteros Peña, Sendoa (2026). *Mapa interactivo MEDEA Euskadi (2011 y 2021)* [Software]. Zenodo. https://doi.org/10.5281/zenodo.25640241
 
-DOI de todas las versiones del registro: [10.5281/zenodo.25640241](https://doi.org/10.5281/zenodo.25640241). El 25 de diciembre de 2026 se publicaron la [v1](https://doi.org/10.5281/zenodo.25640242) y la [v2](https://doi.org/10.5281/zenodo.25641162). El archivo `CITATION.cff` facilita la citación desde GitHub.
+Para reproducir una revisión concreta, utiliza el DOI de esa versión que aparece en Zenodo. Las versiones anteriores [v1](https://doi.org/10.5281/zenodo.25640242) y [v2](https://doi.org/10.5281/zenodo.25641162) permanecen accesibles. El archivo CITATION.cff utiliza el DOI general para la cita del proyecto.
 
 Las aportaciones propias se distribuyen bajo **CC BY 4.0**. Consulta `LICENSE.txt` para la atribución recomendada, el texto íntegro de la licencia y los créditos de los datos y componentes de terceros. Conserva también `LEAFLET-LICENSE.txt` al redistribuir el visor.
 
 Abre `mapa-medea-euskadi.html` con Chrome, Edge o Firefox. El archivo incluye la cartografía, los datos y las bibliotecas necesarias. Las consultas y las descargas funcionan sin conexión. La casilla «Callejero IGN» necesita internet y carga el mapa base oficial del IGN / SCNE. También funciona al abrir el HTML como archivo local.
 
-## Qué permite
+## Selección del año
+
+El selector «Año del índice» carga **2021 por defecto** o **2011**. Cada edición conserva su cartografía, sus campos y sus fuentes. La búsqueda y las descargas se aplican al año activo. Al cambiar de año se conserva el municipio cuando existe, pero se borra la selección de sección para evitar asumir que sus límites son iguales.
+
+El año también se guarda en el enlace: #ano=2011. Los enlaces anteriores sin año siguen abriendo 2021.
+
+| Edición | Secciones | Cartografía y valores | Variables disponibles |
+| --- | ---: | --- | --- |
+| 2021 | 1.714 | Excel y shapefile del conjunto oficial de 2021 | Quintiles, deciles, índice continuo y siete componentes |
+| 2011 | 1.742 | Capa oficial MEDEA 2011 de geoEuskadi | Quintiles e índice continuo; sin deciles ni porcentajes de componentes en las fuentes localizadas |
+
+Los dos índices expresan privación relativa dentro de su edición. Sus valores y quintiles no deben restarse como medida de cambio absoluto. Los límites de las secciones pueden variar, aunque compartan código.
+
+## Qué permite en la edición 2021
 
 - Buscar uno de los 251 municipios de Araba/Álava, Bizkaia y Gipuzkoa o una sección por su código de 10 dígitos.
 - Consultar las 1.714 secciones censales y sus valores al hacer clic.
@@ -23,7 +36,7 @@ Abre `mapa-medea-euskadi.html` con Chrome, Edge o Firefox. El archivo incluye la
 - Descargar CSV o GeoJSON del municipio o territorio visible.
 - Consultar definiciones, denominadores y fuentes. La dirección del visor conserva la selección en su fragmento, después de `#`.
 
-## Vigencia
+## Datos de 2021: vigencia
 
 La referencia de los datos es **2021**. La fecha de publicación y actualización del catálogo es **13 de abril de 2023**. Es la edición oficial más reciente localizada al consultar las fuentes el **24 de diciembre de 2026**. El catálogo indica «Sin periodicidad». No se presenta como información de 2026 y esta copia no se actualiza automáticamente.
 
@@ -73,4 +86,37 @@ Biblioteca cartográfica: Leaflet 1.9.4 (licencia BSD-2-Clause). Callejero opcio
 
 Servicio del callejero: `https://tms-ign-base.idee.es/1.0.0/IGNBaseTodo/{z}/{x}/{-y}.jpeg`. Es un servicio TMS: se invierte la fila de la tesela mediante `{-y}`. Se limita el nivel nativo a 17 y se permite ampliar hasta 19. Las teselas se solicitan al activar la capa; no están incluidas en el paquete. [Catálogo de servicios del IGN](https://www.ign.es/web/ign/portal/ide-area-nodo-ide-ign) y [política de datos](https://www.ign.es/web/ign/portal/politica-datos).
 
-Esta revisión sustituye el servidor de teselas de OpenStreetMap para resolver el error 403 al abrir el HTML local, un entorno que no envía la cabecera web Referer. No se alteran los datos MEDEA ni sus clasificaciones.
+La revisión anterior sustituyó el servidor de teselas de OpenStreetMap para resolver el error 403 al abrir el HTML local, un entorno que no envía la cabecera web Referer. No se alteran los datos MEDEA ni sus clasificaciones.
+
+## Datos de 2011
+
+El índice continuo PRIVMED1, el quintil PRIVMED15 y la cartografía se descargaron de la [capa oficial de geoEuskadi](https://www.geo.euskadi.eus/geoeuskadi/rest/services/U11/WMS_SALUD/MapServer/101). Se recuperaron sus 1.742 registros mediante dos consultas paginadas, con outSR=4326 y geometryPrecision=6, sin simplificar polígonos. Los nombres municipales se cruzaron por IDESECCI11 con el [Excel del Atlas de Euskadi](https://atlaseuskadi.com/documentos/3_bases_datos/bases_datos/SOCIOECONOMICOS/PRIVACION_ECONOMICA_MEDEA.xlsx), incluido como 2011_PRIVACION_ECONOMICA_MEDEA.xlsx.
+
+Los 1.742 códigos son únicos y coinciden entre fuentes. Hay 265 secciones en Araba/Álava, 930 en Bizkaia y 547 en Gipuzkoa. El año de referencia es **2011**. El [catálogo de Open Data](https://www.euskadi.eus/indice-privacion-socioeconomica-c-euskadi-secciones-censales/web01-s1ezaleh/es/) indica publicación el **08/10/2021** y licencia CC BY 4.0; la [explicación del Atlas](https://atlaseuskadi.com/socioeconomicos/2011/01_privacion_socioeconomica.html) indica modificación el 21/12/2017. Son fechas de difusión, no de referencia.
+
+**Discrepancia entre fuentes:** la sección 4802202001 (Karrantza Harana/Valle de Carranza) tiene quintil **5 en geoEuskadi** y **4 en el Excel del Atlas**. Se conserva el **5 de geoEuskadi**, para que el quintil y el índice continuo procedan de la misma capa. El aviso aparece en su ficha y en la metodología. Los otros 1.741 quintiles coinciden. No se recalculan quintiles ni deciles.
+
+El índice de 2011 se construyó con cinco indicadores: trabajo manual en la población ocupada, desempleo en la población activa, contratos eventuales en la población ocupada, instrucción insuficiente e instrucción insuficiente en jóvenes de 16 a 29 años. Las fuentes localizadas no aportan los cinco porcentajes por sección ni los deciles; el visor muestra esta limitación y no utiliza valores de 2021 para completar 2011.
+
+medea-euskadi-2011.csv y medea-euskadi-2011.geojson contienen los datos de esa edición. metadatos-2011.json y validacion-datos-2011.json documentan el origen, los recuentos y la discrepancia. Las descargas generadas desde el visor incluyen el año tanto en el archivo como en los registros.
+
+## Desarrollo y comprobación
+
+Requiere Node.js 22 o posterior; no hay dependencias de npm.
+
+```sh
+node tools/build.mjs
+node --test tests/*.test.mjs
+```
+
+El código editable está en src/. La compilación genera dos HTML autónomos idénticos: index.html para GitHub Pages y mapa-medea-euskadi.html para descargar y abrir localmente. Los datos de ambos años se incluyen en el HTML y no requieren una API durante la consulta. src/data.js se genera y se excluye del control de versiones.
+
+## Actualización automática de Zenodo
+
+El [flujo de publicación](.github/workflows/zenodo.yml) se ejecuta al publicar una **release estable en GitHub**, o manualmente indicando su etiqueta. Publica una nueva versión en la serie existente **10.5281/zenodo.25640241** mediante la API oficial de Zenodo. Un commit o push sin release no crea una versión en Zenodo.
+
+La serie original se creó por carga manual. Para conservar ese DOI, este flujo utiliza newversion sobre el último registro publicado y comprueba su identificador de serie antes de escribir. No crea un depósito independiente como alternativa. La integración nativa GitHub–Zenodo debe quedar desactivada para este repositorio cuando se use el flujo, para evitar otra serie DOI.
+
+**Configuración necesaria:** guardar en GitHub Actions el secreto de repositorio ZENODO_TOKEN, creado por la cuenta propietaria de los registros con los permisos deposit:write y deposit:actions. El token no se incluye en el repositorio ni se imprime. Puede autorizar la gestión de otros depósitos de esa cuenta; el flujo limita sus operaciones a la serie MEDEA mediante una comprobación del identificador. Consulta [SINCRONIZACION-ZENODO.md](SINCRONIZACION-ZENODO.md).
+
+La publicación usa los metadatos de .zenodo.json, empaqueta el commit de la etiqueta, valida el tamaño de la subida y evita duplicar una versión ya publicada. Los fallos dejan un borrador revisable y no modifican las versiones publicadas.

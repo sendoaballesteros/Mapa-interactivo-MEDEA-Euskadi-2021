@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Consulta el índice MEDEA de Euskadi de 2011 o 2021 por sección censal, con cartografía oficial, indicadores y descargas. 2021 por defecto.">
+<meta name="citation_doi" content="10.5281/zenodo.25640241">
+<meta name="citation_title" content="Mapa interactivo MEDEA Euskadi (2011 y 2021)">
+<meta name="citation_author" content="Sendoa Ballesteros Peña">
+<title>MEDEA · Privación socioeconómica de Euskadi</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+<script defer src="vendor/leaflet.js"></script>
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+ <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><div><p class="eyebrow">ATLAS SOCIOECONÓMICO · EUSKADI</p><h1>Privación, sección a sección</h1></div></div>
+ <div class="edition"><strong id="edition-title">MEDEA · 2021</strong><span id="edition-note">Edición predeterminada</span><button type="button" class="link-light" id="about">Fuentes y metodología</button></div>
+</header>
+<main>
+ <div class="intro"><p id="intro-text">Consulta el índice de privación y los indicadores que lo componen en las <strong>1.714 secciones censales</strong> de la Comunidad Autónoma del País Vasco.</p><span class="date" id="edition-date">Datos: 2021 · Publicación: 13/04/2023</span></div>
+ <section class="controls" aria-label="Explorar el mapa">
+  <label for="year">Año del índice<select id="year"><option value="2021" selected>2021 (por defecto)</option><option value="2011">2011</option></select></label>
+  <label class="search-label" for="search">Municipio o sección censal<input type="search" id="search" list="places" placeholder="Bilbao, Donostia, 0105901001…" autocomplete="off"><datalist id="places"></datalist></label>
+  <label for="territory">Territorio<select id="territory"><option value="">Todo Euskadi</option value="Araba/Álava">Araba/Álava</option><option value="Bizkaia">Bizkaia</option><option value="Gipuzkoa">Gipuzkoa</option></select></label>
+  <label for="metric">Variable del mapa<select id="metric"></select></label>
+  <button type="button" class="button quiet" id="reset">Ver todo Euskadi</button>
+ </section>
+ <p id="year-note" class="year-note"></p>
+ <p id="status" class="status" role="status" aria-live="polite">Cargando secciones censales…</p>
+ <div class="workspace">
+  <section class="map-column" aria-label="Mapa de secciones censales">
+   <div class="map-heading"><div><h2 id="map-title">Índice de privación · Quintiles</h2><p id="map-subtitle">Clasificación oficial para el conjunto de Euskadi</p></div><label class="checkbox"><input type="checkbox" id="basemap"> Callejero IGN</label></div>
+   <div id="map" aria-label="Mapa interactivo. Usa el buscador para seleccionar una sección sin utilizar el ratón."></div>
+   <p class="map-footnote" id="basemap-status" role="status" aria-live="polite" hidden></p>
+   <div class="legend" id="legend" aria-label="Leyenda"></div>
+   <p class="map-footnote" id="scale-note"></p>
+  </section>
+  <aside class="sidebar" aria-label="Información de la sección">
+   <div class="selection-header"><p class="eyebrow">CONSULTA TERRITORIAL</p><button id="clear-selection" class="text-button" type="button" hidden>Quitar selección</button></div>
+   <div id="section-info" aria-live="polite"></div>
+   <div id="profile"></div>
+   <div class="scope-distribution"><h3>Secciones por quintil</h3><p id="scope-label">Todo Euskadi</p><div id="distribution"></div><p class="fine">Cada barra cuenta secciones, sin ponderar por población.</p></div>
+  </aside>
+ </div>
+ <div class="bottom-actions"><p>Selecciona una zona para consultar sus valores. Usa el buscador para localizar un municipio o un código censal.</p><div><button type="button" class="button" id="csv">Descargar CSV del ámbito</button><button type="button" class="button quiet" id="geojson">Descargar GeoJSON</button></div></div>
+ <section class="notes" aria-label="Interpretación y procedencia">
+  <details><summary>Cómo interpretar el índice</summary><div id="interpretation"><p>El índice continuo publicado tiene media 0 y desviación estándar 1. Los valores más altos indican mayor privación relativa. El quintil 1 identifica las secciones más favorecidas y el quintil 5, las más desfavorecidas. Los quintiles y deciles oficiales agrupan secciones del conjunto de Euskadi; no se recalculan al filtrar.</p><p>Es un indicador del área de residencia. No describe la situación individual de cada persona. Las diferencias de superficie de los polígonos tampoco representan diferencias de población.</p></div></details>
+  <details><summary id="definitions-title">Las siete variables y sus denominadores</summary><div id="definitions"></div></details>
+  <details><summary>Actualidad, fuentes y preparación de los datos</summary><div id="provenance"></div></details>
+ </section>
+ <footer><span>Elaboración: Sendoa Ballesteros Peña · EHU · <a href="https://doi.org/10.5281/zenodo.25640241" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25640241</a><br>Fuente: Departamento de Salud del Gobierno Vasco · Open Data Euskadi · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span><a id="official-source" href="https://www.euskadi.eus/contenidos/estadistica/privacion2021/es_def/index.shtml" target="_blank" rel="noopener">Abrir conjunto oficial del año</a></footer>
+</main>
+<dialog id="info-dialog"><div class="dialog-header"><h2 id="dialog-title"></h2><button class="button quiet" type="button" id="close-dialog">Cerrar</button></div><div id="dialog-body"></div></dialog>
+<noscript>Activa JavaScript para consultar el mapa. Los datos originales se pueden descargar desde Open Data Euskadi.</noscript>
+</body>
+</html>

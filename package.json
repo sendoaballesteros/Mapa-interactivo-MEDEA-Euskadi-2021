@@ -1,0 +1,11 @@
+{
+  "name": "medea-euskadi",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Visor MEDEA Euskadi de 2011 y 2021",
+  "license": "CC-BY-4.0",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

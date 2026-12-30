@@ -1,0 +1,35 @@
+{
+  "referenceYear": 2011,
+  "checked": "2026-12-29",
+  "sourceLayer": "https://www.geo.euskadi.eus/geoeuskadi/rest/services/U11/WMS_SALUD/MapServer/101",
+  "sections": 1742,
+  "uniqueCodes": 1742,
+  "matchedWithAtlas": 1742,
+  "quintileMismatches": [
+    {
+      "code": "4802202001",
+      "atlasQuintile": 4,
+      "geoEuskadiQuintile": 5
+    }
+  ],
+  "municipalities": 251,
+  "byTerritory": {
+    "Araba/Álava": 265,
+    "Gipuzkoa": 547,
+    "Bizkaia": 930
+  },
+  "byQuintile": {
+    "1": 348,
+    "2": 349,
+    "3": 348,
+    "4": 349,
+    "5": 348
+  },
+  "continuousRange": [
+    -2.3714679999999997,
+    4.5573809999999995
+  ],
+  "continuousMissing": 0,
+  "componentsAvailable": false,
+  "decilesAvailable": false
+}

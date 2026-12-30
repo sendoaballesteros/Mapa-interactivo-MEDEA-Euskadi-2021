@@ -1,0 +1,308 @@
+{
+  "title": "Índice de privación socioeconómica de Euskadi 2021",
+  "referenceYear": 2021,
+  "published": "2023-04-13",
+  "checked": "2026-12-24",
+  "sections": 1714,
+  "municipalities": 251,
+  "source": "Departamento de Salud del Gobierno Vasco · Servicio de Estudios e Investigación",
+  "licence": "CC BY 4.0",
+  "sourceUrl": "https://www.euskadi.eus/contenidos/estadistica/privacion2021/es_def/index.shtml",
+  "methodUrl": "https://www.euskadi.eus/indice-de-privacion-socioeconomica-de-euskadi/web01-sede/es/",
+  "xlsxUrl": "https://www.euskadi.eus/contenidos/estadistica/privacion2021/opendata/2021_PRIVACION_SOCIOECONOMICA_EUSKADI.xlsx",
+  "geometrySource": "Shapefile oficial del mismo conjunto 2021. ETRS89/UTM 30N a longitud/latitud WGS84; coordenadas redondeadas a 6 decimales. No se simplificaron polígonos.",
+  "dictionaryOriginal": [
+    [
+      "DESCRIPCIÓN DE LAS VARIABLES",
+      null
+    ],
+    [
+      null,
+      null
+    ],
+    [
+      "Índice de privación socioeconómica de Euskadi",
+      null
+    ],
+    [
+      "PRIV21_15",
+      "Índice de privación socieconómica de Euskadi en quintiles 2021. Agrupa las secciones censales en 5 categorías. El valor 1 es para las secciones más favorecidas y el 5 para las más desfavorecidas."
+    ],
+    [
+      "PRIV21_110",
+      "Índice de privación socieconómica de Euskadi en deciles 2021.  Agrupa las secciones censales en 10 categorías. El valor 1 es para las secciones más favorecidas y el 10 para las más desfavorecidas."
+    ],
+    [
+      "PRIV21",
+      "Índice de privación socieconómica de Euskadi 2021. Variable continua con media 0 y desviación estándar 1. Los valores menores indican menor privación"
+    ],
+    [
+      null,
+      null
+    ],
+    [
+      "Seccionado 2021   (IDESECCI21)",
+      null
+    ],
+    [
+      "Definición",
+      "Código de la sección censal. Seccionado 2021"
+    ],
+    [
+      "Fuente",
+      "EUSTAT. Seccionado 2021"
+    ],
+    [
+      null,
+      null
+    ],
+    [
+      "Desempleo   (DESEMP)",
+      null
+    ],
+    [
+      "Categoría",
+      "Empleo"
+    ],
+    [
+      "Definición",
+      "Proporción de población de 16 y más años que es desempleada"
+    ],
+    [
+      "Numerador",
+      "Personas de 16 o más años sin empleo (desempleadas y activas que buscan trabajo por primera vez)"
+    ],
+    [
+      "Denominador",
+      "Personas activas"
+    ],
+    [
+      "Unidad de medida",
+      "Porcentaje"
+    ],
+    [
+      "Año",
+      2021
+    ],
+    [
+      "Fuente",
+      "EUSTAT. Censos de población y viviendas 2021"
+    ],
+    [
+      null,
+      null
+    ],
+    [
+      "Población trabajadora manual (TOTMAN)",
+      null
+    ],
+    [
+      "Categoría",
+      "Empleo"
+    ],
+    [
+      "Definición",
+      "Población de 16 o más años ocupada o parada que trabaja o ha trabajado antes como trabajadora manual (Categorías 5, 6, 7, 8 y 9 de la ocupación a 1 dígito de la CNO11)"
+    ],
+    [
+      "Numerador",
+      "Personas ocupadas que son trabajadoras manuales o paradas que han trabajado antes como trabajadoras manuales"
+    ],
+    [
+      "Denominador",
+      "Población de 16 o más años ocupada o parada que ha trabajado antes "
+    ],
+    [
+      "Unidad de medida",
+      "Porcentaje"
+    ],
+    [
+      "Año",
+      2021
+    ],
+    [
+      "Fuente",
+      "EUSTAT. Censos de población y viviendas 2021"
+    ],
+    [
+      null,
+      null
+    ],
+    [
+      "Población trabajadora eventual (TOTEVENT)",
+      null
+    ],
+    [
+      "Categoría",
+      "Empleo"
+    ],
+    [
+      "Definición",
+      "Población asalariada, trabajadora por cuenta ajena con carácter eventual, temporal. "
+    ],
+    [
+      "Numerador",
+      "Personas ocupadas asalariadas con caracter eventual o temporal o paradas que han trabajado como asalariadas eventuales o temporales"
+    ],
+    [
+      "Denominador",
+      "Población de 16 o más años ocupada o parada que ha trabajado antes"
+    ],
+    [
+      "Unidad de medida",
+      "Porcentaje"
+    ],
+    [
+      "Año",
+      2021
+    ],
+    [
+      "Fuente",
+      "EUSTAT. Censos de población y viviendas 2021"
+    ],
+    [
+      null,
+      null
+    ],
+    [
+      "Nivel de instrucción insuficiente en la población de 16 y más años  (INSTIN)",
+      null
+    ],
+    [
+      "Categoría",
+      "Educación"
+    ],
+    [
+      "Definición",
+      "Personas de 16 o más años con instrucción insuficiente. "
+    ],
+    [
+      "Numerador",
+      "Personas de 16 y más años con instrucción insuficiente (Primarios y menos: Personas que no saben leer ni escribir, personas que saben leer y escribir pero no han terminado ningún tipo de estudios, Educación Infantil, Maternal, Guarderías, Jardín de Infancia, Párvulos y similares, Educación Primaria, EPA, Educación Especial, Estudios oficiales de música (ciclo elemental), estudios primarios anteriores como la EGB, la Enseñanza Primaria y estudios similares + personas que habiendo acabado la EGB no han obtenido el graduado escolaridad"
+    ],
+    [
+      "Denominador",
+      "Personas de 16 o más años."
+    ],
+    [
+      "Unidad de medida",
+      "Porcentaje"
+    ],
+    [
+      "Año",
+      2021
+    ],
+    [
+      "Fuente",
+      "EUSTAT. Censos de población y viviendas 2021"
+    ],
+    [
+      null,
+      null
+    ],
+    [
+      "Nivel de instrucción insuficiente en la población de 16 a 29 años   (INSTIN1629)",
+      null
+    ],
+    [
+      "Categoría",
+      "Educación"
+    ],
+    [
+      "Definición",
+      "Personas de entre 16 y 29 años con instrucción insuficiente"
+    ],
+    [
+      "Numerador",
+      "Personas de entre 16 y 29 años con instrucción insuficiente (Primarios y menos: Personas que no saben leer ni escribir, personas que saben leer y escribir pero no han terminado ningún tipo de estudios, Educación Infantil, Maternal, Guarderías, Jardín de Infancia, Párvulos y similares, Educación Primaria, EPA, Educación Especial, Estudios oficiales de música (ciclo elemental), estudios primarios anteriores como la EGB, la Enseñanza Primaria y estudios similares + personas que habiendo acabado la EGB no han obtenido el graduado escolaridad"
+    ],
+    [
+      "Denominador",
+      "Personas de entre 16 y 24 años"
+    ],
+    [
+      "Unidad de medida",
+      "Porcentaje"
+    ],
+    [
+      "Año",
+      2021
+    ],
+    [
+      "Fuente",
+      "EUSTAT. Censos de población y viviendas 2021"
+    ],
+    [
+      null,
+      null
+    ],
+    [
+      "Población extranjera nacida en país de renta baja   (EXTR)",
+      null
+    ],
+    [
+      "Categoría",
+      "Población"
+    ],
+    [
+      "Definición",
+      "Población extranjera que ha nacido en un país de renta baja. Se han definido un país es ricos si el índice de desarrollo humano e índice de desarrollo humano ajustado por desigualdades es mayor o igual al menor de cada uno de los índices de los paises de UE-15 (2021)"
+    ],
+    [
+      "Numerador",
+      "Personas que han nacido en país de renta baja"
+    ],
+    [
+      "Denomnador",
+      "Población total"
+    ],
+    [
+      "Unidad de medida",
+      "Porcentaje"
+    ],
+    [
+      "Año",
+      2021
+    ],
+    [
+      "Fuente",
+      "EUSTAT. Censos de población y viviendas 2021"
+    ],
+    [
+      null,
+      null
+    ],
+    [
+      "Renta Garantía de Ingresos (RGI) ",
+      null
+    ],
+    [
+      "Categoría",
+      "Ingresos"
+    ],
+    [
+      "Definición",
+      "Perceptores de la Renta de Garantía de Ingresos"
+    ],
+    [
+      "Numerador",
+      "Número de titulres de RGI"
+    ],
+    [
+      "Denominador",
+      "Número de viviendas familiares"
+    ],
+    [
+      "Unidad de medida",
+      "Porcentaje"
+    ],
+    [
+      "Año",
+      2021
+    ],
+    [
+      "Fuente",
+      "Lanbide. Gabinete Técnico"
+    ]
+  ]
+}
