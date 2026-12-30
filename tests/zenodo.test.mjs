@@ -49,7 +49,7 @@ test('La publicación usa newversion en el DOI existente y sustituye solo archiv
    assert.equal(body.metadata.doi,undefined);
    return response(draft);
   }
-  if(url===bucket+'/medea-euskadi-3.0.0.zip'){assert.deepEqual(request.body,archive);return response({size:archive.length});}
+  if(url===bucket+'/medea-euskadi-3.0.0.zip'){assert.equal(request.headers['Content-Type'],'application/octet-stream');assert.deepEqual(request.body,archive);return response({size:archive.length});}
   if(url===draftUrl+'/actions/publish')return response({...draft,submitted:true,doi:'10.5281/zenodo.30000000'},202);
   throw new Error('Llamada no prevista: '+request.method+' '+url);
  }});

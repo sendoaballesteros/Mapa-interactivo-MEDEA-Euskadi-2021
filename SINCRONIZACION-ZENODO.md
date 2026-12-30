@@ -18,6 +18,8 @@ El resultado aparece en el resumen de la ejecución de GitHub Actions, con el DO
 
 Si una release se publicó antes de configurar el secreto, ejecutar el flujo manualmente desde Actions e indicar su etiqueta. No es necesario borrar ni volver a publicar la release.
 
+El flujo obtiene el publicador desde el commit que contiene la definición del propio flujo y obtiene el contenido que se archiva desde la etiqueta indicada. Así se puede corregir la conexión de publicación en `main` y reanudar una release anterior mediante ejecución manual, sin mover su etiqueta ni alterar el contenido archivado.
+
 ## Fallos y límites
 
 - Sin `ZENODO_TOKEN`, el flujo se detiene antes de llamar a la API de Zenodo.

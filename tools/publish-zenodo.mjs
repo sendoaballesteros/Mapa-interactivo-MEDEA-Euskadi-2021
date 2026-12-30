@@ -21,7 +21,7 @@ export async function publish({token,version,archive,metadata,fetchImpl=fetch,sl
  const headers={'Authorization':`Bearer ${token}`,'Accept':'application/json','User-Agent':'MEDEA-Euskadi/3.0 (+https://github.com/sendoaballesteros/Mapa-interactivo-MEDEA-Euskadi-2021; sendoa.ballesteros@ehu.eus)'};
  async function request(url,method='GET',body){
   const options={method,headers:{...headers},redirect:'error',signal:AbortSignal.timeout(120000)};
-  if(body!==undefined){options.body=Buffer.isBuffer(body)?body:JSON.stringify(body);options.headers['Content-Type']=Buffer.isBuffer(body)?'application/zip':'application/json';}
+  if(body!==undefined){options.body=Buffer.isBuffer(body)?body:JSON.stringify(body);options.headers['Content-Type']=Buffer.isBuffer(body)?'application/octet-stream':'application/json';}
   let response;
   for(let attempt=0;attempt<4;attempt++){
    try{response=await fetchImpl(safeUrl(url),{...options,signal:AbortSignal.timeout(120000)});}
